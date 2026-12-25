@@ -1,0 +1,3 @@
+// Settings shared by every build. The optional include pulls in your personal
+// signing team if Config/Local.xcconfig exists; the "?" means "skip if missing".
+#include? "Local.xcconfig"

@@ -1,0 +1,9 @@
+// Copy this file to Local.xcconfig and fill in your team ID.
+// Find it in Xcode > Settings > Accounts, or pick a team once in the
+// Signing & Capabilities tab and copy the ID it shows.
+DEVELOPMENT_TEAM = XXXXXXXXXX
+
+// Optional: lets the app ask Claude to generate diagrams. Get a key at
+// console.anthropic.com. It is built into your own copy of the app only;
+// never share a build that contains it.
+ANTHROPIC_API_KEY =

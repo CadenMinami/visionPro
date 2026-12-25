@@ -1,0 +1,17 @@
+.claude/
+.DS_Store
+
+# Xcode per-user state and build output
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# Personal signing team
+Config/Local.xcconfig
+
+# Swift package build output
+.build/
+
+# Sample models from Apple, fetched by Scripts/fetch-models.sh
+Workbench/Resources/Models/*.usdz

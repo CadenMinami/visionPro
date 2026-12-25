@@ -1,0 +1,51 @@
+# XcodeGen recipe: this file is the readable source of truth for the Xcode project.
+# Run `xcodegen` in this folder to (re)build Workbench.xcodeproj from it.
+name: Workbench
+
+options:
+  bundleIdPrefix: com.cadenminami
+  deploymentTarget:
+    visionOS: "26.0"   # ManipulationComponent (step 2) needs visionOS 26
+
+# Personal signing settings live in a file git never sees (see Config/Local.xcconfig.example).
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+
+# Plain logic that can be tested on the Mac without a headset.
+packages:
+  WorkbenchCore:
+    path: Packages/WorkbenchCore
+
+targets:
+  Workbench:
+    type: application
+    platform: visionOS
+    sources:
+      - Workbench
+    dependencies:
+      - package: WorkbenchCore
+    info:
+      path: Workbench/Info.plist
+      properties:
+        CFBundleDisplayName: Workbench
+        # Shown by the system when the app first asks for each permission.
+        NSMicrophoneUsageDescription: Workbench listens while you hold the microphone button so you can describe what to show.
+        NSSpeechRecognitionUsageDescription: Workbench turns what you say into text, on this device, to understand your requests.
+        # Filled in from Config/Local.xcconfig at build time; empty if you have not set a key.
+        AnthropicAPIKey: $(ANTHROPIC_API_KEY)
+        UIApplicationSceneManifest:
+          # The app starts as an ordinary window; the room-scale space opens on request.
+          UIApplicationPreferredDefaultSceneSessionRole: UIWindowSceneSessionRoleApplication
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cadenminami.workbench
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        # Treat code as main-thread by default: UI code is, and it avoids concurrency noise.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        TARGETED_DEVICE_FAMILY: "7"   # 7 = Apple Vision
+        CODE_SIGN_STYLE: Automatic
